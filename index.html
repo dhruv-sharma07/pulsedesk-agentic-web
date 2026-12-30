@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PulseDesk — Open Agentic Community Relief Hub</title>
+  <title>PulseDesk — Bhopal Civic Relief Bulletin</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="agent-manifest" href="agent-manifest.json" />
   <link rel="stylesheet" href="styles.css" />
@@ -11,30 +11,42 @@
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap head-row">
-      <div>
-        <div class="eyebrow">Open Agentic Web · Zero-Server Civic Hub</div>
-        <h1>PulseDesk Relief &amp; Emergency Hub</h1>
-        <p class="subtitle">Bhopal demo relief network — accessible to both residents and browser-side AI agents via HTTPS + CORS.</p>
+  <div class="emergency-strip" role="note">
+    <div class="wrap emergency-inner">
+      <span><strong>Immediate danger or medical emergency?</strong> Call <strong>112</strong> directly — this bulletin is a static demo and cannot dispatch help.</span>
+      <span class="mono strip-meta">Bhopal · Demo Network</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-top">
+        <span class="pub-label">Public Relief Bulletin · Open Agentic Web</span>
+        <span class="mono pub-right">Static HTTPS · Zero-Server</span>
       </div>
-      <div class="helpline-box">
-        <div class="mono small">Life-threatening emergency</div>
-        <div class="helpline-num">Dial 112</div>
+      <div class="masthead-main">
+        <h1>PulseDesk</h1>
+        <p class="lede">Shelters, active civic advisories, and essential supply pickups for Bhopal neighborhoods — readable by residents and browser-side AI assistants alike.</p>
       </div>
+      <nav class="section-nav" aria-label="Page sections">
+        <a href="#alerts">Advisories</a>
+        <a href="#shelters">Shelter Directory</a>
+        <a href="#kits">Supply Pickup</a>
+        <a href="#assistant">Ask the Desk</a>
+      </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section id="alerts" class="section" aria-labelledby="alerts-heading">
-      <h2 id="alerts-heading">Active Civic Alerts</h2>
-      <div id="alerts-list" class="alerts-grid"></div>
+    <section id="alerts" class="band" aria-labelledby="alerts-heading">
+      <h2 id="alerts-heading" class="band-title">Active Advisories</h2>
+      <div id="alerts-list" class="advisory-list"></div>
     </section>
 
-    <section id="shelters" class="section" aria-labelledby="shelters-heading">
-      <div class="section-head">
-        <h2 id="shelters-heading">Shelters &amp; Medical Hubs</h2>
-        <div class="filters">
+    <section id="shelters" class="band" aria-labelledby="shelters-heading">
+      <div class="band-head">
+        <h2 id="shelters-heading" class="band-title">Shelter &amp; Medical Hub Directory</h2>
+        <div class="filter-bar">
           <select id="zone-filter" aria-label="Filter by zone">
             <option value="any">All zones</option>
             <option value="Central">Central</option>
@@ -45,52 +57,72 @@
           <label><input id="f-wheelchair" type="checkbox" /> Wheelchair</label>
           <label><input id="f-oxygen" type="checkbox" /> Oxygen</label>
           <label><input id="f-pediatric" type="checkbox" /> Pediatric</label>
-          <button id="apply-filters" type="button" class="btn-secondary">Filter</button>
+          <button id="apply-filters" type="button" class="btn-outline">Apply</button>
         </div>
       </div>
-      <div id="shelters-grid" class="card-grid"></div>
+      <div class="table-wrap">
+        <table class="directory-table">
+          <thead>
+            <tr>
+              <th>Facility &amp; Address</th>
+              <th>Zone</th>
+              <th>Access &amp; Care</th>
+              <th class="num">Open Beds</th>
+              <th>Hours / Phone</th>
+            </tr>
+          </thead>
+          <tbody id="shelters-grid"></tbody>
+        </table>
+      </div>
     </section>
 
-    <section id="kits" class="section layout-two" aria-labelledby="kits-heading">
-      <div>
-        <h2 id="kits-heading">Relief Kit Inventory</h2>
-        <div id="kits-grid" class="card-grid single-col"></div>
+    <section id="kits" class="band requisition-split" aria-labelledby="kits-heading">
+      <div class="inventory-col">
+        <h2 id="kits-heading" class="band-title">Essential Relief Supplies</h2>
+        <p class="band-note">Select items below to prepare a simulated pickup slip at any active hub.</p>
+        <div id="kits-grid" class="supply-list"></div>
       </div>
 
-      <aside class="panel request-panel" aria-labelledby="cart-heading">
-        <div class="card-head">
-          <h2 id="cart-heading" style="margin:0;">Kit Request Cart</h2>
-          <span id="cart-version" class="pill mono">v0</span>
+      <aside class="slip" aria-labelledby="cart-heading">
+        <div class="slip-head">
+          <h2 id="cart-heading">Pickup Slip</h2>
+          <span id="cart-version" class="mono slip-ver">v0</span>
         </div>
-        <ul id="cart-list" class="cart-list"></ul>
-        <p class="mono small">Total weight: <strong id="cart-weight">0 kg</strong></p>
+        <ul id="cart-list" class="slip-items"></ul>
+        <div class="slip-total">
+          <span>Estimated weight</span>
+          <strong id="cart-weight" class="mono">0 kg</strong>
+        </div>
 
         <form id="request-form">
-          <label for="requesterName">Requester Name</label>
-          <input id="requesterName" name="requesterName" required placeholder="e.g. Priya Sharma" />
+          <label for="requesterName">Full name</label>
+          <input id="requesterName" name="requesterName" required placeholder="Priya Sharma" />
 
-          <label for="shelter-select">Pickup Shelter</label>
+          <label for="shelter-select">Pickup facility</label>
           <select id="shelter-select" name="shelterId" required></select>
 
-          <label for="pickupWindow">Preferred Pickup Window</label>
-          <input id="pickupWindow" name="pickupWindow" placeholder="e.g. 16:00–17:00 IST" />
+          <label for="pickupWindow">Preferred window</label>
+          <input id="pickupWindow" name="pickupWindow" placeholder="16:00–17:00 IST" />
 
-          <label for="accessibilityNote">Accessibility / Care Note (optional)</label>
-          <input id="accessibilityNote" name="accessibilityNote" placeholder="e.g. ground-floor pickup preferred" />
+          <label for="accessibilityNote">Care or access note (optional)</label>
+          <input id="accessibilityNote" name="accessibilityNote" placeholder="Ground-floor desk preferred" />
 
-          <button type="submit" class="btn-primary">Submit demo pickup ticket</button>
+          <button type="submit" class="btn-ink">Record demo pickup slip</button>
         </form>
         <p id="request-feedback" class="feedback" role="status"></p>
         <p id="latest-receipt" class="receipt" hidden></p>
-        <p class="disclaimer">Demo only: tickets stay in browser memory. No real dispatch, SMS, or payment happens here.</p>
+        <p class="fineprint">Simulated in browser memory only. No real dispatch, SMS, or payment is collected.</p>
       </aside>
     </section>
 
-    <section id="assistant" class="assistant section" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask PulseDesk Assistant</h2>
-      <p>Query active alerts, filter shelters with oxygen/wheelchair/pediatric access, add relief kits, or submit a confirmed demo pickup ticket.</p>
-      <p class="assistant-note">Runs directly in your browser using your chosen LLM provider key (Otari by default). You confirm every irreversible action before it executes.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <section id="assistant" class="assistant band" aria-labelledby="assistant-heading">
+      <div class="band-head">
+        <div>
+          <h2 id="assistant-heading" class="band-title">Ask the Relief Desk</h2>
+          <p class="band-note">Plain-language help powered by two cooperating browser agents (coordinator + shelter triage specialist). Bring your own key (Otari default); you confirm every pickup slip before it runs.</p>
+        </div>
+      </div>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the page still works directly above.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
@@ -103,8 +135,8 @@
   </main>
 
   <footer class="wrap site-footer">
-    <span>PulseDesk — Open Agentic Web Challenge Submission (MIT License)</span>
-    <span>Civic Relief Command Demo Center · Arera Colony Sector E-4, Bhopal 462016</span>
+    <span>PulseDesk Civic Relief Bulletin · MIT License</span>
+    <span>Arera Colony Sector E-4, Bhopal 462016 (Demo Network)</span>
   </footer>
 </body>
 </html>

@@ -97,42 +97,54 @@ export class App {
     const rows = HubData.filterShelters({ zone, oxygenSupport, pediatricCare, wheelchairAccessible });
     box.innerHTML = "";
     if (!rows.length) {
-      const p = document.createElement("p");
-      p.className = "muted";
-      p.textContent = "No relief centers match those filters right now.";
-      box.append(p);
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 5;
+      td.className = "muted";
+      td.textContent = "No relief centers match those filters right now.";
+      tr.append(td);
+      box.append(tr);
       return;
     }
 
     for (const s of rows) {
-      const card = document.createElement("article");
-      card.className = "panel shelter-card";
-      const top = document.createElement("div");
-      top.className = "card-head";
-      const h = document.createElement("h3");
-      h.textContent = s.name;
-      const pill = document.createElement("span");
-      pill.className = s.bedsOpen > 0 ? "pill ok" : "pill warn";
-      pill.textContent = s.bedsOpen > 0 ? `${s.bedsOpen} beds open` : "Supplies only";
-      top.append(h, pill);
+      const tr = document.createElement("tr");
 
-      const meta = document.createElement("p");
-      meta.className = "muted";
-      meta.textContent = `${s.zone} Zone · ${s.address} · ${s.hours}`;
+      const tdFac = document.createElement("td");
+      const name = document.createElement("div");
+      name.className = "fac-name";
+      name.textContent = s.name;
+      const addr = document.createElement("div");
+      addr.className = "fac-addr";
+      addr.textContent = s.address;
+      tdFac.append(name, addr);
 
-      const caps = document.createElement("div");
-      caps.className = "caps";
-      if (s.wheelchairAccessible) caps.append(this.makeChip("Wheelchair"));
-      if (s.oxygenSupport) caps.append(this.makeChip("Oxygen"));
-      if (s.pediatricCare) caps.append(this.makeChip("Pediatric"));
-      if (s.backupPower) caps.append(this.makeChip("Backup Power"));
+      const tdZone = document.createElement("td");
+      tdZone.textContent = s.zone;
 
-      const phone = document.createElement("p");
-      phone.className = "mono small";
-      phone.textContent = s.phone;
+      const tdCaps = document.createElement("td");
+      tdCaps.className = "cap-text";
+      const flags = [];
+      if (s.wheelchairAccessible) flags.push("Wheelchair");
+      if (s.oxygenSupport) flags.push("Oxygen");
+      if (s.pediatricCare) flags.push("Pediatric");
+      if (s.backupPower) flags.push("Backup power");
+      tdCaps.textContent = flags.length ? flags.join(" · ") : "General";
 
-      card.append(top, meta, caps, phone);
-      box.append(card);
+      const tdBeds = document.createElement("td");
+      tdBeds.className = s.bedsOpen > 0 ? "num beds-open" : "num beds-none";
+      tdBeds.textContent = s.bedsOpen > 0 ? `${s.bedsOpen} / ${s.capacity}` : "Supplies only";
+
+      const tdHours = document.createElement("td");
+      const hr = document.createElement("div");
+      hr.textContent = s.hours;
+      const ph = document.createElement("div");
+      ph.className = "mono fac-addr";
+      ph.textContent = s.phone;
+      tdHours.append(hr, ph);
+
+      tr.append(tdFac, tdZone, tdCaps, tdBeds, tdHours);
+      box.append(tr);
     }
 
     const sel = document.querySelector("#shelter-select");
@@ -158,23 +170,24 @@ export class App {
     if (!box) return;
     box.innerHTML = "";
     for (const k of HubData.KITS) {
-      const card = document.createElement("article");
-      card.className = "panel kit-card";
+      const row = document.createElement("article");
+      row.className = "supply-row";
+      const info = document.createElement("div");
       const h = document.createElement("h3");
       h.textContent = k.name;
       const p = document.createElement("p");
-      p.className = "muted";
       p.textContent = k.summary;
       const meta = document.createElement("div");
-      meta.className = "mono small";
-      meta.textContent = `Stock: ${k.available} · Max/ticket: ${k.maxPerRequest} · ${k.unitWeightKg} kg`;
+      meta.className = "supply-meta";
+      meta.textContent = `${k.available} in stock · limit ${k.maxPerRequest}/slip · ${k.unitWeightKg} kg`;
+      info.append(h, p, meta);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn-secondary";
-      btn.textContent = "+ Add 1 to kit request";
+      btn.className = "btn-outline";
+      btn.textContent = "Add 1";
       btn.addEventListener("click", () => this.addItem(k.id, 1));
-      card.append(h, p, meta, btn);
-      box.append(card);
+      row.append(info, btn);
+      box.append(row);
     }
   }
 
