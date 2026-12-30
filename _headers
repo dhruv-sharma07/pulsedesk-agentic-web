@@ -1,0 +1,6 @@
+/* Netlify / Cloudflare Pages CORS headers for Open Agentic Web conformance */
+/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, Authorization
+  X-Content-Type-Options: nosniff

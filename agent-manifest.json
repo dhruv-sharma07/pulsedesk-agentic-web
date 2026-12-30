@@ -1,0 +1,81 @@
+{
+  "brand": "PulseDesk Relief Assistant",
+  "networks": [
+    {
+      "name": "pulsedesk",
+      "front_man": "pulsedesk_assistant",
+      "hocon": "./pulsedesk.network.json",
+      "description": "Two-agent civic relief network: delegate shelter triage to a specialist agent, check active civic alerts, build a relief kit cart, and submit a confirmed demo pickup ticket.",
+      "tags": [
+        "agentified-website",
+        "civic-relief",
+        "public-interest"
+      ],
+      "sample_queries": [
+        "Which shelters have oxygen support and wheelchair access right now?",
+        "What active civic alerts should residents know about today?",
+        "Add 2 ORS hydration packs and 1 compact first-aid kit to my relief request.",
+        "Submit my relief kit request for pickup at Arera Community Relief Center under Priya Sharma."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Static civic hub exposing public read-only shelter and alert lookup via bridge actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pulsedesk",
+    "front_man": "pulsedesk_assistant",
+    "available": false,
+    "reason": "Static bundle hosted without a server-side MCP facade."
+  },
+  "theme": {
+    "primary": "#d97706"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pulsedesk",
+        "front_man": "pulsedesk_assistant",
+        "aliases": [
+          "pulsedesk",
+          "pulsedesk_assistant"
+        ],
+        "url": "pulsedesk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_hub_state",
+      "find_shelters",
+      "add_kit_items",
+      "set_kit_quantities",
+      "submit_relief_request"
+    ]
+  }
+}

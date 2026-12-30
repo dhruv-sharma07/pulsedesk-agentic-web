@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pulsedesk",
+      "front_man": "pulsedesk_assistant",
+      "aliases": [
+        "pulsedesk",
+        "pulsedesk_assistant"
+      ],
+      "url": "pulsedesk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

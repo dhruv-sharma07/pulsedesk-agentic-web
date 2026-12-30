@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "pulsedesk",
+  "front_man": "pulsedesk_assistant",
+  "available": false,
+  "reason": "Static bundle hosted without a server-side MCP facade."
+}
